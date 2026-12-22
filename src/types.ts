@@ -17,3 +17,10 @@ export interface OutgoingChat extends IncomingChat {
   id: number;
   sent_at: string;
 }
+
+/** 저장하지 않은 글을 messageRejected 로 보낸 사람에게만 돌려주는 값 */
+export interface RejectedChat {
+  reason: "profanity";
+  content: string;
+  replyToId: number | null;
+}

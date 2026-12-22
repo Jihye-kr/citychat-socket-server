@@ -1,7 +1,8 @@
 import type { Server } from "socket.io";
 import { ChatStore } from "./chatStore";
 import { parseChat, parseRoomId } from "./parseChat";
-import { OutgoingChat } from "./types";
+import { hasProfanity } from "./profanity";
+import { OutgoingChat, RejectedChat } from "./types";
 
 export function registerChatHandlers(io: Server, store: ChatStore): void {
   io.on("connection", (socket) => {
@@ -17,6 +18,16 @@ export function registerChatHandlers(io: Server, store: ChatStore): void {
       const chat = parseChat(payload);
       if (!chat) {
         console.warn("형식이 맞지 않는 메시지를 무시했습니다:", socket.id);
+        return;
+      }
+      // 태그는 글과 따로 오므로 함께 검사한다.
+      if ([chat.content, ...chat.tags].some(hasProfanity)) {
+        const rejected: RejectedChat = {
+          reason: "profanity",
+          content: chat.content,
+          replyToId: chat.replyToId,
+        };
+        socket.emit("messageRejected", rejected);
         return;
       }
 

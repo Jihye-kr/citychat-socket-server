@@ -83,6 +83,25 @@ test("잘못된 메시지를 무시하고 계속 동작한다", async () => {
   assert.equal(store.saved.length, 1);
 });
 
+test("욕설이 든 글은 저장하지 않고 보낸 사람에게만 알린다", async () => {
+  const a = await joinAndCollect("1");
+  const b = await joinAndCollect("1");
+  const rejected: unknown[] = [];
+  a.socket.on("messageRejected", (chat) => rejected.push(chat));
+  b.socket.on("messageRejected", () => assert.fail("다른 사람에게 알렸다"));
+
+  a.socket.emit("sendMessage", { ...appMessage, content: "시1발 늦었다", replyToId: 3 });
+  a.socket.emit("sendMessage", { ...appMessage, content: "안녕", tags: ["ㅅㅂ"] });
+  a.socket.emit("sendMessage", appMessage);
+  await waitFor(() => b.received.length === 1 && rejected.length === 2);
+
+  assert.deepEqual(rejected, [
+    { reason: "profanity", content: "시1발 늦었다", replyToId: 3 },
+    { reason: "profanity", content: "안녕", replyToId: null },
+  ]);
+  assert.deepEqual(store.saved, [{ roomId: 1, chat: appMessage }]);
+});
+
 test("저장에 실패한 메시지는 전달하지 않고 계속 동작한다", async () => {
   const a = await joinAndCollect("1");
   store.fail = true;
