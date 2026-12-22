@@ -1,0 +1,104 @@
+{
+  "label": "baseline",
+  "commit": "2d760598b97c66c1b86f1f309c7dae58e367b9a5",
+  "uncommittedChanges": false,
+  "environment": {
+    "node": "v22.24.0",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz x 4",
+    "note": "서버, 가상 사용자, PostgreSQL 을 한 컴퓨터에서 실행"
+  },
+  "config": {
+    "users": 20,
+    "cutsPerUser": 0,
+    "runs": 5,
+    "seconds": 6,
+    "messagesPerSecond": 50,
+    "taggedRatio": 0.3,
+    "dbRoundTripMs": 20,
+    "reconnectDelayMs": 500
+  },
+  "summary": {
+    "missingPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "invertedPct": {
+      "median": 27.09,
+      "min": 24.75,
+      "max": 30.1
+    },
+    "identicalScreens": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "latencyP50Ms": {
+      "median": 22.09,
+      "min": 22.01,
+      "max": 22.2
+    },
+    "latencyP95Ms": {
+      "median": 147.53,
+      "min": 146.76,
+      "max": 148.46
+    }
+  },
+  "results": [
+    {
+      "seed": 1,
+      "sent": 300,
+      "saved": 300,
+      "missingPct": 0,
+      "invertedPct": 30.1,
+      "duplicates": 0,
+      "identicalScreens": 0,
+      "latencyP50Ms": 22.2,
+      "latencyP95Ms": 148.46
+    },
+    {
+      "seed": 2,
+      "sent": 300,
+      "saved": 300,
+      "missingPct": 0,
+      "invertedPct": 25.42,
+      "duplicates": 0,
+      "identicalScreens": 0,
+      "latencyP50Ms": 22.11,
+      "latencyP95Ms": 147.63
+    },
+    {
+      "seed": 3,
+      "sent": 300,
+      "saved": 300,
+      "missingPct": 0,
+      "invertedPct": 24.75,
+      "duplicates": 0,
+      "identicalScreens": 0,
+      "latencyP50Ms": 22.09,
+      "latencyP95Ms": 147.53
+    },
+    {
+      "seed": 4,
+      "sent": 300,
+      "saved": 300,
+      "missingPct": 0,
+      "invertedPct": 27.09,
+      "duplicates": 0,
+      "identicalScreens": 0,
+      "latencyP50Ms": 22.07,
+      "latencyP95Ms": 147.43
+    },
+    {
+      "seed": 5,
+      "sent": 300,
+      "saved": 300,
+      "missingPct": 0,
+      "invertedPct": 28.09,
+      "duplicates": 0,
+      "identicalScreens": 0,
+      "latencyP50Ms": 22.01,
+      "latencyP95Ms": 146.76
+    }
+  ]
+}
