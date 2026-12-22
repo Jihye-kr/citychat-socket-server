@@ -1,5 +1,8 @@
 import { IncomingChat } from "./types";
 
+/** DB의 chats.content 제한과 같다. */
+const MAX_CONTENT_LENGTH = 2000;
+
 const isPositiveInt = (value: unknown): value is number =>
   Number.isSafeInteger(value) && (value as number) > 0;
 
@@ -18,6 +21,7 @@ export function parseChat(value: unknown): IncomingChat | null {
   >;
 
   if (typeof content !== "string" || !content.trim()) return null;
+  if (content.length > MAX_CONTENT_LENGTH) return null;
   if (!isPositiveInt(senderId)) return null;
   if (replyToId != null && !isPositiveInt(replyToId)) return null;
   if (
