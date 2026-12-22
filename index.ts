@@ -14,6 +14,7 @@ const io = new Server(server, {
     origin: [
       "http://localhost:3000", // ✅ 로컬 개발용
       "https://citychat-beta.vercel.app", // ✅ 실제 배포용
+      "https://new-citychat.vercel.app", // ✅ 새 배포용
     ],
     methods: ["GET", "POST"],
     credentials: true,
