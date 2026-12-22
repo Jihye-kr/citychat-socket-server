@@ -1,0 +1,30 @@
+# 실습: 까다로운 채팅 문제 풀기
+
+`chatProblems.test.ts`는 아직 풀지 않은 문제를 보여줍니다. **지금은 세 테스트가 모두 실패하는 것이 정상입니다.** 해결 코드를 쓴 뒤 통과하는지 확인하세요.
+
+```bash
+docker run -d --name citychat-bench -e POSTGRES_PASSWORD=postgres -p 5432:5432 postgres:16
+npm run practice
+```
+
+다른 로컬 PostgreSQL은 `BENCH_DATABASE_URL`로 지정합니다. 시험마다 새 데이터베이스를 만들고 지우며, 로컬이 아닌 DB에는 접속하지 않습니다.
+
+## 약속한 형식
+
+| 문제 | 서버가 지킬 약속 |
+| --- | --- |
+| 순서 | `receiveMessage`에 방마다 1부터 빈틈없이 이어지는 `seq`를 담는다 |
+| 중복 | 같은 사용자가 같은 `clientMessageId`로 여러 번 보내도 한 번만 저장한다 |
+| 재연결 | `sync` 이벤트로 `{ afterSeq }`를 받으면, 그보다 뒤의 메시지 배열을 `seq` 순으로 응답한다 |
+
+## 고칠 곳
+
+- `bench/localDb.ts`의 `SCHEMA`와 `LocalChatStore`: 로컬에서 먼저 열, 제약, 저장 함수를 시험합니다.
+- `src/parseChat.ts`, `src/chatServer.ts`: `clientMessageId`를 받고 `seq`와 `sync`를 처리합니다.
+- `src/chatStore.ts`: 로컬에서 통과한 저장 함수를 Supabase에서 호출합니다. 운영 DB를 바꾸기 전에 별도 프로젝트에서 먼저 확인하세요.
+
+## 막히면 생각해 볼 질문
+
+1. 번호를 읽는 일과 메시지를 저장하는 일 사이에 다른 메시지가 끼어들면 어떻게 되나요?
+2. 같은 메시지의 재전송이 정확히 동시에 도착해도 한 번만 저장되나요?
+3. 태그 저장이 끝날 때까지 다른 메시지도 기다려야 하나요?

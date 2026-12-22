@@ -1,6 +1,9 @@
 import { Server } from "socket.io";
 import http from "http";
 import dotenv from "dotenv";
+import { registerChatHandlers } from "./src/chatServer";
+import { SupabaseChatStore } from "./src/chatStore";
+import supabase from "./src/supabaseClient";
 
 dotenv.config();
 
@@ -17,23 +20,7 @@ const io = new Server(server, {
   },
 });
 
-io.on("connection", (socket) => {
-  console.log("A user connected:", socket.id);
-
-  // socket 이벤트 처리 예시
-  socket.on("join", (roomId) => {
-    socket.join(roomId);
-    console.log(`User ${socket.id} joined room ${roomId}`);
-  });
-
-  socket.on("message", (data) => {
-    io.to(data.roomId).emit("message", data);
-  });
-
-  socket.on("disconnect", () => {
-    console.log("User disconnected:", socket.id);
-  });
-});
+registerChatHandlers(io, new SupabaseChatStore(supabase));
 
 const PORT = process.env.PORT || 4000;
 server.listen(PORT, () => {
