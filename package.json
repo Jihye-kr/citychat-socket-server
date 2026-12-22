@@ -7,7 +7,8 @@
     "test": "node -r ts-node/register --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "practice": "node -r ts-node/register --test practice/*.test.ts",
-    "bench": "ts-node bench/run.ts"
+    "bench": "ts-node bench/run.ts",
+    "profanity": "ts-node profanity/measure.ts"
   },
   "keywords": [],
   "author": "",

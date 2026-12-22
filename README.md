@@ -12,4 +12,5 @@ npm test
 ```
 
 - [메시지 전달 측정](bench/README.md)
+- [욕설 검사 규칙과 측정](profanity/README.md)
 - [실습: 까다로운 채팅 문제 풀기](practice/README.md)

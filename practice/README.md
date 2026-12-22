@@ -17,6 +17,8 @@ npm run practice
 | 중복 | 같은 사용자가 같은 `clientMessageId`로 여러 번 보내도 한 번만 저장한다 |
 | 재연결 | `sync` 이벤트로 `{ afterSeq }`를 받으면, 그보다 뒤의 메시지 배열을 `seq` 순으로 응답한다 |
 
+운영자가 가린 글(`deleted_flag`)도 `seq`는 그대로 차지합니다. `sync`로 보낼 때 번호는 빼지 않고 `content`만 비웁니다. 번호를 빼면 받는 쪽이 글을 놓친 것으로 오해합니다.
+
 ## 고칠 곳
 
 - `bench/localDb.ts`의 `SCHEMA`와 `LocalChatStore`: 로컬에서 먼저 열, 제약, 저장 함수를 시험합니다.
