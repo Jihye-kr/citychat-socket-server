@@ -71,6 +71,7 @@ test("잘못된 메시지를 무시하고 계속 동작한다", async () => {
     "문자열",
     {},
     { ...appMessage, content: "   " },
+    { ...appMessage, content: "가".repeat(2001) },
     { ...appMessage, senderId: "7" },
     { ...appMessage, tags: "맛집" },
     { ...appMessage, tags: [1] },
